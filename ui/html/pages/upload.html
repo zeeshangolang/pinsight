@@ -1,0 +1,24 @@
+{{define "main"}}  
+<form class="upload" method="POST" enctype="multipart/form-data">
+  <h2 class="upload-title">Create Pin</h2>
+
+  <label for="pin-title">Title</label>
+  <input name="title" id="pin-title" type="text" placeholder="Add a title" />
+
+  <label for="pin-desc">Description</label>
+  <textarea name="desc" id="pin-desc" rows="3" placeholder="Tell everyone what your Pin is about"></textarea>
+
+  <label for="pin-img">Image</label>
+  <input name="img" id="pin-img" type="file" accept="image/*" />
+
+  <button type="submit" class="upload-btn">Publish</button>
+</form>
+
+
+
+
+
+
+
+
+{{end}}

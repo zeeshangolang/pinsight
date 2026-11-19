@@ -1,0 +1,39 @@
+ 
+
+ {{define "main"}}
+ 
+   <header class="navbar">
+  <a href="/" class="nav-link">Home</a>
+  <a href="/posts" class="nav-link">Posts</a>
+  
+  <input type="text" class="search-bar" placeholder="Search..." />
+</header>
+
+ <div class="main">
+      {{if .Posts}} 
+      
+      {{range .Posts}} 
+        <div class="img-container">
+            <img src="{{.ImageLink}}">
+      </div>
+      {{end}}
+      
+      
+      
+      
+      {{else}}
+      
+      
+      
+      <p> Nothing to see here yet</p>
+       {{end}}
+ 
+    
+       
+ </div>
+ 
+ 
+ 
+ 
+ 
+ {{end}}
