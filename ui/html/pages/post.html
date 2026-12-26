@@ -1,0 +1,34 @@
+{{define "main"}}
+
+
+
+{{if .Posts}}
+<div class="mainInside">
+
+
+  
+{{range .Posts}}
+
+  <a href="/posts/{{.Id}}">
+        <div class="img-containe">
+          
+            <img src="{{.ImageLink}}">
+      </div>
+      </a>
+
+{{end}}
+    
+</div>
+{{else}}
+<p>No post to see</p>
+{{end}}
+
+
+
+
+
+
+
+
+
+{{end}}

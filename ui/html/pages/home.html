@@ -12,10 +12,13 @@
  <div class="main">
       {{if .Posts}} 
       
-      {{range .Posts}} 
+      {{range .Posts}}
+      <a href="/posts/{{.Id}}">
         <div class="img-container">
+          
             <img src="{{.ImageLink}}">
       </div>
+      </a>
       {{end}}
       
       

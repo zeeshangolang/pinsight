@@ -116,15 +116,15 @@ func (app *Application) GiveEmbeddings(data []byte) ([]float32, error) {
 }
 
 // =========================Logging Jina Vectors =========
-func (app *Application) LogJson(vals []byte) {
+// func (app *Application) LogJson(vals []byte) {
 
-	var bd BigData
+// 	var bd BigData
 
-	err := json.Unmarshal(vals, &bd)
-	if err != nil {
-		fmt.Print("log error ", err)
+// 	err := json.Unmarshal(vals, &bd)
+// 	if err != nil {
+// 		fmt.Print("log error ", err)
 
-		return
-	}
-	fmt.Printf("\n data here -> %v \n %v \n %v \n", bd.Data[0].Index, len(bd.Data[0].Embeddings), bd.Data[0].Embeddings[3])
-}
+// 		return
+// 	}
+// 	fmt.Printf("\n data here -> %v \n %v \n %v \n", bd.Data[0].Index, len(bd.Data[0].Embeddings), bd.Data[0].Embeddings[3])
+// }

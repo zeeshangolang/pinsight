@@ -19,6 +19,43 @@ type PostModel struct {
 	DB *sql.DB
 }
 
+func (m *PostModel) GetembeddingsFromaPost(id int) ([]uint8, error) {
+
+	var embeddings []uint8
+	query := `SELECT embeddings FROM posts WHERE id = $1`
+
+	err := m.DB.QueryRow(query, id).Scan(&embeddings)
+	if err != nil {
+		fmt.Print("error at scanning")
+		return nil, err
+	}
+	return embeddings, nil
+}
+
+func (m *PostModel) GetPostS(embeddings []uint8) ([]*Posts, error) {
+
+	query := `SELECT id, title, descr, imagelink, embeddings FROM posts ORDER
+	BY embeddings <-> $1 LIMIT 6`
+
+	rows, err := m.DB.Query(query, embeddings)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	result := []*Posts{}
+	for rows.Next() {
+
+		p := &Posts{}
+
+		err := rows.Scan(&p.Id, &p.Title, &p.Dis, &p.ImageLink, &p.Embeddings)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, p)
+	}
+	return result, nil
+}
 func (m *PostModel) GetLatest() ([]*Posts, error) {
 
 	query := `SELECT id, title, descr, imagelink, embeddings FROM posts`

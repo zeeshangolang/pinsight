@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -41,6 +42,43 @@ func (app *Application) Home(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (app *Application) SinglePost(w http.ResponseWriter, r *http.Request) {
+
+	files := []string{
+		"./ui/html/base.html",
+		"./ui/html/pages/post.html",
+	}
+	ts, err := template.ParseFiles(files...)
+	if err != nil {
+		app.log.Info("err", "error", err)
+		return
+	}
+
+	param := r.PathValue("id")
+	id, err := strconv.Atoi(param)
+	if err != nil || id < 1 {
+
+		http.Error(w, "really bad request", http.StatusBadRequest)
+		return
+	}
+
+	embeddings, err := app.TPosts.GetembeddingsFromaPost(id)
+	if err != nil {
+		fmt.Print("failed to get embeddings", err)
+		http.Error(w, "internal", http.StatusInternalServerError)
+		return
+	}
+
+	posts, err := app.TPosts.GetPostS(embeddings)
+	if err != nil {
+		fmt.Print("failed to get embeddings", err)
+		http.Error(w, "internal", http.StatusInternalServerError)
+		return
+	}
+	data := TemplateData{Posts: posts}
+	err = ts.ExecuteTemplate(w, "base", data)
+}
+
 func (app *Application) Posts(w http.ResponseWriter, r *http.Request) {
 	files := []string{
 		"./ui/html/base.html",
@@ -69,6 +107,7 @@ func (app *Application) UploaPost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	title := r.PostForm.Get("title")
+
 	desc := r.PostForm.Get("desc")
 	image, header, err := r.FormFile("img")
 

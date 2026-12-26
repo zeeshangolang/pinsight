@@ -57,7 +57,7 @@
   column-gap: 16px;
   padding: 16px;
   
-    background-color: beige;
+    background-color: rgb(255, 255, 255);
 }
 
 .img-container{
@@ -73,6 +73,61 @@
   width: 100%;
   height: auto;
 }
+/*/////////////////////////////////////////SIngle post\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+/*/////////////////////////////////////////Single post\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+.mainInside {
+  columns: 250px;          /* Automatically creates responsive masonry columns */
+  column-gap: 16px;
+  padding: 16px;
+  
+}
+
+/* 1. FEATURED TOP ITEM (/posts/23) */
+.mainInside > a:nth-of-type(1) {
+  column-span: all;        /* Spans across ALL columns at the very top */
+  display: block;
+  max-width: 600px;        /* Keeps the main pin centered and clean on wide screens */
+  margin: 0 auto 24px auto;
+  text-decoration: none;
+}
+
+.mainInside > a:nth-of-type(1) .img-containe {
+  max-height: 550px;       /* Lets tall images breathe without overflowing the screen */
+  background-color: #0d0d0d;
+}
+
+.mainInside > a:nth-of-type(1) .img-containe img {
+  width: 100%;
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;     /* Shows the entire featured image without cropping */
+}
+
+/* 2. REMAINING ITEMS BELOW (Masonry columns) */
+.mainInside > a:not(:nth-of-type(1)) {
+  display: block;
+  break-inside: avoid;     /* Prevents cards from splitting across columns */
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.mainInside > a:not(:nth-of-type(1)) .img-containe img {
+  width: 100%;
+  height: auto;            /* Natural aspect ratio creates the staggered masonry height */
+}
+
+/* Shared card styling (matches your .img-container cards) */
+.img-containe {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.img-containe img {
+  display: block;
+}
+
 
 /*=======Signup=============*/
 .upload {
